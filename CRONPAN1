@@ -1,0 +1,31 @@
+)ATTR                                                                       
+ % TYPE(TEXT)  INTENS(HIGH)                                                 
+ + TYPE(TEXT)  INTENS(LOW)                                                  
+ @ TYPE(TEXT)  INTENS(LOW)  COLOR(GREEN)                                    
+ _ TYPE(INPUT) INTENS(HIGH)                                                 
+)BODY                                                                       
+%  ZOS Crontab Management                                             
++  &ZOS390RL                                         +SYSTEM: &ZSYSID  %    
+%                                                    +USERID: &ZUSER   %    
+%                                                    +TIME  : &ZTIME   %    
+%  OPTION ===>_ZCMD                                  +SCROLL:_PSCR     %    
+%                                                                      %    
+%                                                                      %    
+%      1.@Display active ZOS CRONTAB                                       
+%      2.@Edit ZOS CRONTAB (/u/crontab/crontab.file)              
+%      3.@Activate ZOS CRONTAB                                            
+%                                                                           
+%      4.@Copy current ZOS CRONTAB to /u/crontab/crontab.file     
+%                                                                           
++                                                                           
+)INIT                                                                       
+  .HELP = ISR30000                                                          
+)PROC                                                                       
+  &ZSEL = TRANS( TRUNC (&ZCMD,'.')                                          
+      1,'CMD(CRONLIST ZOS)'                                                 
+      2,'CMD(OEDIT  /u/crontab/crontab.file)'                                
+      3,'CMD(OSHELL crontab -u ZOS /u/;crontab/crontab.file)'                 
+      4,'CMD(OSHELL crontab -l -u ZOS > /u/crontab/crontab.file)'            
+    ' ',' '                                                                 
+      *,'?' )                                                               
+)END                                                                        

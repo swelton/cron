@@ -1,0 +1,31 @@
+/*%NOCOMMENT rexx ******************************************************
+*                                                                      *
+* Program: CRONLIST                                                    *
+*                                                                      *
+* Syntax: CRONLIT                                                      *
+*                                                                      *
+* Function: Perform functions against crontab                          *
+*                                                                      *
+* Calls: OSHELL                                                        *
+*                                                                      *
+* Called: ISPF panel CRONPAN1                                          *
+*                                                                      *
+* Created: ZOS 01/2004                                                 *
+*                                                                      *
+* Notes:                                                               *
+*                                                                      *
+************************************************************************
+* Updates:                                                             *
+* dd/mm/yyyy nnn -                                                     *
+*                                                                      *
+* Version 1.0.0 *******************************************************/
+
+Arg user .                              
+user = Strip(user)                                                           
+If user = '' Then user = 'ZOS'                        
+tmp = '/tmp/'user'_crontab'            
+'OSHELL  crontab -l -u' user '>' tmp    
+if rc <> 0 Then Exit Rc                                          
+'OBROWSE' tmp                           
+'OSHELL  rm' tmp                        
+Exit
